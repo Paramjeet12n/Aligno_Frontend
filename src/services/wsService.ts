@@ -3,7 +3,10 @@ import { Client } from '@stomp/stompjs'
 import type { BoardEvent } from '../types/board'
 import { API_BASE_URL } from './apiClient'
 
-const wsBase = import.meta.env.VITE_WS_BASE_URL ?? API_BASE_URL
+const rawWsBase = import.meta.env.VITE_WS_BASE_URL ?? API_BASE_URL
+// SockJS expects an http(s) URL, even though it upgrades to websockets under the hood.
+// Allow users to configure ws(s)://... as well and normalize it.
+const wsBase = rawWsBase.replace(/^ws(s?):\/\//i, 'http$1://')
 const TOKEN_KEY = 'aligno_token'
 
 export type SubscriptionHandle = { unsubscribe: () => void }

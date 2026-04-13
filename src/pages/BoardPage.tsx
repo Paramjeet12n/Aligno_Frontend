@@ -171,7 +171,7 @@ export function BoardPage() {
                 try {
                   await boardApi.deleteBoard(data.id)
                   window.location.href = '/dashboard'
-                } catch(e) {
+                } catch {
                   alert('Refused: Only admins/owners can delete a room.')
                 }
               }}
