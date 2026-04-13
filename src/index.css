@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700&display=swap');
+
+@import 'tailwindcss';
+
+:root {
+  --font-display: 'Outfit', system-ui, sans-serif;
+}
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --color-aligno-bg: #0a0e14;
+  --color-aligno-surface: #121820;
+  --color-aligno-elevated: #1a222d;
+  --color-aligno-border: #2a3544;
+  --color-aligno-muted: #8b9cb3;
+  --color-aligno-accent: #3ee8b5;
+  --color-aligno-accent-dim: #2bc49a;
+  --color-aligno-danger: #f87171;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-aligno-bg);
+  color: #e8eef5;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 0% -20%, rgba(62, 232, 181, 0.12), transparent 50%),
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(59, 130, 246, 0.08), transparent 45%),
+    linear-gradient(180deg, #0a0e14 0%, #080b10 100%);
+  background-attachment: fixed;
+}
+
+/* Mobile UX: avoid "rubber-band" horizontal scroll and 300ms tap delay quirks */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Respect reduced motion (keeps UI feeling snappier for some users too) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .aligno-panel {
+    @apply rounded-2xl border border-aligno-border bg-aligno-surface/90 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-sm;
+  }
+
+  .aligno-input {
+    @apply w-full rounded-xl border border-aligno-border bg-aligno-bg px-3 py-2.5 text-sm text-slate-100 outline-none transition-[border-color,box-shadow] placeholder:text-slate-500 focus:border-aligno-accent focus:ring-2 focus:ring-aligno-accent/25;
+  }
+
+  .aligno-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[transform,opacity,background-color] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .aligno-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[transform,opacity,background-color] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+    @apply bg-aligno-accent text-[#06221a] hover:bg-aligno-accent-dim;
+  }
+
+  .aligno-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[transform,opacity,background-color] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+    @apply border border-aligno-border bg-transparent text-slate-200 hover:bg-aligno-elevated;
+  }
+
+  .aligno-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[transform,opacity,background-color] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+    @apply border border-rose-500/40 bg-rose-500/15 text-rose-100 hover:bg-rose-500/25;
+  }
+
+  .aligno-label {
+    @apply block text-xs font-medium uppercase tracking-wider text-aligno-muted;
+  }
+
+  .aligno-link {
+    @apply font-medium text-aligno-accent underline-offset-2 hover:underline;
+  }
+
+  .aligno-kanban-col {
+    /* Responsive column width: fits on phones, scales up on desktop */
+    @apply flex w-[min(86vw,20rem)] shrink-0 flex-col rounded-2xl border border-aligno-border bg-aligno-surface/70 p-3 shadow-inner sm:w-80;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes landing-card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.landing-card-float {
+  animation: landing-card-float 3.5s ease-in-out infinite;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
